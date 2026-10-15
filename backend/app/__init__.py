@@ -1,4 +1,5 @@
-from flask import Flask
+from flask import Flask, send_from_directory
+import os
 from app.config import Config
 from app.extensions import db, cors
 from app.routes import (
@@ -16,12 +17,19 @@ from app.routes import (
 )
 
 def create_app(config_class=Config):
-    app = Flask(__name__)
+    # Determine static folder path (frontend build output)
+    static_folder = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static')
+    app = Flask(__name__, static_folder=static_folder, static_url_path='')
     app.config.from_object(config_class)
 
     # Initialize extensions
     db.init_app(app)
-    cors.init_app(app, resources={r"/api/*": {"origins": app.config.get("CORS_ORIGINS", "*")}})
+    cors.init_app(app, resources={r"/api/*": {
+        "origins": app.config.get("CORS_ORIGINS", "*"),
+        "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        "allow_headers": ["Content-Type", "Authorization", "Accept"],
+        "supports_credentials": True,
+    }})
 
     # Register blueprints
     app.register_blueprint(auth_bp)
@@ -44,6 +52,16 @@ def create_app(config_class=Config):
             "version": "1.0.0",
             "message": "Intelligent Habit Failure Analysis API is running"
         }, 200
+
+    # Serve React frontend - catch-all for non-API routes
+    @app.route('/')
+    @app.route('/<path:path>')
+    def serve_frontend(path=''):
+        # If the path matches a static file, serve it
+        if path and os.path.exists(os.path.join(app.static_folder, path)):
+            return send_from_directory(app.static_folder, path)
+        # Otherwise serve index.html (React Router handles client-side routing)
+        return send_from_directory(app.static_folder, 'index.html')
 
     # Ensure tables exist
     with app.app_context():

@@ -46,7 +46,18 @@ const RegisterPage = () => {
       });
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed. Please check inputs.');
+      console.error('Registration error:', err);
+      console.error('Response data:', err.response?.data);
+      console.error('Response status:', err.response?.status);
+      console.error('Request config:', err.config);
+      const serverMsg = err.response?.data?.message;
+      if (serverMsg) {
+        setError(serverMsg);
+      } else if (err.message === 'Network Error') {
+        setError('Cannot reach the server. Make sure the backend is running on port 5000.');
+      } else {
+        setError(`Registration failed: ${err.message}`);
+      }
     } finally {
       setLoading(false);
     }
