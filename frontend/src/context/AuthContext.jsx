@@ -31,6 +31,9 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const res = await authService.login({ email, password });
+    if (!res.data?.data?.token) {
+      throw new Error(res.data?.message || 'Login failed');
+    }
     const { token: receivedToken, user: receivedUser } = res.data.data;
     localStorage.setItem('habitlens_token', receivedToken);
     setToken(receivedToken);
@@ -40,6 +43,9 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (userData) => {
     const res = await authService.register(userData);
+    if (!res.data?.data?.token) {
+      throw new Error(res.data?.message || 'Registration failed');
+    }
     const { token: receivedToken, user: receivedUser } = res.data.data;
     localStorage.setItem('habitlens_token', receivedToken);
     setToken(receivedToken);

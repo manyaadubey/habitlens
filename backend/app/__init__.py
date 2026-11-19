@@ -55,8 +55,14 @@ def create_app(config_class=Config):
 
     # Serve React frontend - catch-all for non-API routes
     @app.route('/')
+    def serve_index():
+        return send_from_directory(app.static_folder, 'index.html')
+
     @app.route('/<path:path>')
     def serve_frontend(path=''):
+        # Never intercept API routes - let blueprints handle them
+        if path.startswith('api/'):
+            return {"error": "Not found"}, 404
         # If the path matches a static file, serve it
         if path and os.path.exists(os.path.join(app.static_folder, path)):
             return send_from_directory(app.static_folder, path)
