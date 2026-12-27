@@ -1,6 +1,6 @@
 # HabitLens: Intelligent Habit Failure Analysis and Recommendation System
 
-> **CSE Final Year Project**  
+> **CSE Pre-Final Year Project**  
 > *"Don't just track your habits. Understand why they fail."*
 
 ---

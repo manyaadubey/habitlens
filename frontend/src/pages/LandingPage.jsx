@@ -49,7 +49,7 @@ const LandingPage = () => {
       <section className="px-6 py-16 sm:py-24 max-w-5xl mx-auto text-center flex flex-col items-center">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-700 text-xs font-semibold mb-6">
           <Sparkles className="w-3.5 h-3.5" />
-          <span>CSE Final Year Project &bull; Intelligent Habit Failure Analysis</span>
+          <span>CSE Pre-Final Year Project &bull; Intelligent Habit Failure Analysis</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight max-w-3xl leading-[1.15]">
@@ -218,7 +218,7 @@ const LandingPage = () => {
         <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="font-bold text-slate-700">HabitLens</span>
-            <span>&bull; Final Year CSE Web & ML Project</span>
+            <span>&bull; Pre-Final Year CSE Web & ML Project</span>
           </div>
           <div>
             React &bull; Flask &bull; SQLite &bull; Scikit-Learn &bull; Tailwind CSS
